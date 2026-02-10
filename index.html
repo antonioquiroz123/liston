@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Ti ❤️</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Comic Sans MS', cursive;
+}
+
+body{
+  height:100vh;
+  background:linear-gradient(#ff8fab,#ff4d6d);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+}
+
+/* Corazones */
+.heart{
+  position:absolute;
+  color:white;
+  opacity:.6;
+  animation:float 6s linear infinite;
+}
+@keyframes float{
+  0%{transform:translateY(100vh)}
+  100%{transform:translateY(-10vh)}
+}
+
+/* Caja */
+.box{
+  width:320px;
+  height:240px;
+  background:#e63946;
+  border-radius:15px;
+  position:relative;
+  box-shadow:0 15px 35px rgba(0,0,0,.3);
+  overflow:hidden;
+}
+
+/* Tapa */
+.lid{
+  width:100%;
+  height:65px;
+  background:#d62828;
+  position:absolute;
+  top:0;
+  border-radius:15px 15px 0 0;
+  transition:.6s;
+  z-index:5;
+}
+
+/* Listón vertical */
+.ribbon-v{
+  width:36px;
+  height:100%;
+  background:gold;
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%);
+  transition:.6s;
+  z-index:4;
+}
+
+/* Listón horizontal */
+.ribbon-h{
+  height:36px;
+  width:100%;
+  background:gold;
+  position:absolute;
+  top:25px;
+  transition:.6s;
+  z-index:4;
+}
+
+/* Moño */
+.bow{
+  position:absolute;
+  top:-22px;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:44px;
+  cursor:pointer;
+  z-index:6;
+  transition:.6s;
+}
+
+/* Carta */
+.letter{
+  position:absolute;
+  inset:15px;
+  background:rgba(255,255,255,.15);
+  border-radius:10px;
+  padding:15px;
+  color:white;
+  font-size:1rem;
+  line-height:1.5;
+  overflow-y:auto;
+  opacity:0;
+  transform:translateY(30px);
+  transition:.6s;
+  z-index:1;
+}
+
+/* Scroll */
+.letter::-webkit-scrollbar{
+  width:6px;
+}
+.letter::-webkit-scrollbar-thumb{
+  background:pink;
+  border-radius:10px;
+}
+
+/* Texto inferior */
+.hint{
+  margin-top:15px;
+  color:white;
+  font-size:1.1rem;
+  animation:pulse 1.5s infinite;
+}
+@keyframes pulse{
+  0%,100%{opacity:.5}
+  50%{opacity:1}
+}
+
+/* ====== ESTADO ABIERTO (FIX DEFINITIVO) ====== */
+.open .lid{
+  top:-95px;
+  transform:rotate(-10deg);
+}
+
+.open .ribbon-v{
+  transform:translate(-50%,150%);
+  opacity:0;
+}
+
+.open .ribbon-h{
+  top:-60px;
+  opacity:0;
+}
+
+.open .bow{
+  transform:translate(-50%,-120px) scale(0);
+  opacity:0;
+}
+
+.open .letter{
+  opacity:1;
+  transform:translateY(0);
+}
+</style>
+</head>
+
+<body>
+
+<div class="box" id="gift">
+  <div class="lid"></div>
+
+  <div class="ribbon-v"></div>
+  <div class="ribbon-h"></div>
+
+  <div class="bow" onclick="openGift()">🎀</div>
+
+  <div class="letter">
+    💖 Mi amor 💖<br><br>
+
+    Hola preciosa buenos dias, eres la mejor niña del mundo.  
+    Te mereces lo mejor del mundo,  
+    Pinche niña linda estas bien mamacita  
+    contigo todo se siente mejor.<br><br>
+
+    Gracias por estar a mi lado,  
+    te quiero mucho  
+    Eres mi persona favorita.<br><br>
+
+    💌 Feliz dia mi amor 💌
+  </div>
+</div>
+
+<div class="hint">👇 Jala el listón 👇</div>
+
+<script>
+function openGift(){
+  document.getElementById('gift').classList.toggle('open');
+}
+
+/* Corazones */
+setInterval(()=>{
+  const h=document.createElement('div');
+  h.className='heart';
+  h.innerHTML='❤';
+  h.style.left=Math.random()*100+'vw';
+  h.style.fontSize=15+Math.random()*30+'px';
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+},300);
+</script>
+
+</body>
+</html>
